@@ -2,7 +2,7 @@ name: Build and Deploy
 
 on:
   push:
-    branches: [ "master" ] # Rama de producción
+    branches: [ "master" ]
 
 jobs:
   build-and-push:
@@ -29,11 +29,11 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}:latest
+          tags: ghcr.io/hamilton1424/sigi-fcac:latest
 
   deploy:
     needs: build-and-push
-    if: false 
+    if: false
     runs-on: self-hosted
     steps:
       - name: Actualizar contenedor con Podman
